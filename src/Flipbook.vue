@@ -465,7 +465,12 @@ function flipRight(): void {
 }
 
 function makePolygonArray(face: "front" | "back"): Array<any> {
-	if (!flip.value.direction) return [];
+	if (!flip.value.direction) {
+		// Reset the extents captured during a flip so centering uses the static page bounds.
+		minX.value = Infinity;
+		maxX.value = -Infinity;
+		return [];
+	}
 
 	let progress = flip.value.progress;
 	let direction = flip.value.direction;
@@ -1001,14 +1006,14 @@ watch(currentPage, (v) => {
 	preloadImages();
 });
 
-watch(centerOffset, (v) => {
+watch(centerOffset, () => {
 	if (animatingCenter.value) return;
 	const animate = () => {
 		requestAnimationFrame(() => {
 			const rate = 0.1;
-			const diff = (v as number) - (currentCenterOffset.value as number);
+			const diff = centerOffset.value - (currentCenterOffset.value as number);
 			if (Math.abs(diff) < 0.5) {
-				currentCenterOffset.value = v;
+				currentCenterOffset.value = centerOffset.value;
 				animatingCenter.value = false;
 			} else {
 				currentCenterOffset.value = (currentCenterOffset.value as number) + diff * rate;
