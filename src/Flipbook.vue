@@ -1053,6 +1053,21 @@ watch(
 watch(startPage, (p: number) => {
 	goToPage(p);
 });
+
+// The slot properties can also be reached through a template ref on the
+// component; expose the same API for consumers that drive it imperatively.
+defineExpose({
+	canFlipLeft,
+	canFlipRight,
+	canZoomIn,
+	canZoomOut,
+	page,
+	numPages,
+	flipLeft,
+	flipRight,
+	zoomIn,
+	zoomOut
+});
 </script>
 
 <style scoped>
